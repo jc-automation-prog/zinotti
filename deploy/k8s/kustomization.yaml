@@ -7,4 +7,4 @@ resources:
   - ingress.yaml
 images:
   - name: ghcr.io/jc-automation-prog/zinotti
-    newTag: latest
+    newTag: f303b56bbf63a24dee45e0081989c4b703c04657
