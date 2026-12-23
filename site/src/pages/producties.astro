@@ -1,0 +1,69 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import YouTube from '../components/YouTube.astro';
+import site from '../data/site.json';
+
+const projecten = (await getCollection('projecten')).sort((a, b) => a.data.volgorde - b.data.volgorde);
+const gerenderd = await Promise.all(projecten.map(async (p) => ({ p, Content: (await render(p)).Content })));
+---
+
+<Base titel="Voor artiesten" beschrijving="Compositie, arrangement en productie op maat voor zangers en artiesten.">
+  <PageHero eyebrow="Voor artiesten" titel="Een nummer dat <em>bij jou</em> past." lead={site.intro}>
+    <div class="btns" data-reveal style="--d:.3s"><a class="btn" href="/contact">Vertel over je project <span class="arrow">→</span></a></div>
+  </PageHero>
+
+  <section class="section" style="padding-top:2rem">
+    <div class="container services">
+      {site.diensten.map((d, i) => (
+        <div class="service" data-reveal style={`--d:${i * 0.1}s`}>
+          <span class="nr">0{i + 1}</span>
+          <h3>{d.titel}</h3>
+          <p>{d.tekst}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <span class="eyebrow" data-reveal>Werkwijze</span>
+      <h2 data-reveal style="margin-bottom:3rem">Van idee tot <em>release</em>.</h2>
+      <div class="process">
+        {site.proces.map((s, i) => (
+          <div class="step" data-reveal style={`--d:${i * 0.12}s`}>
+            <h3>{s.titel}</h3>
+            <p>{s.tekst}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section course-band">
+    <div class="container">
+      <span class="eyebrow" data-reveal>Producties</span>
+      <h2 data-reveal>Recent <em>werk</em>.</h2>
+      {gerenderd.length === 0 && <p class="lead" data-reveal>Binnenkort verschijnen hier de recente producties. Ondertussen: <a href={site.socials.youtube} rel="noopener">bekijk ons YouTube-kanaal</a>.</p>}
+      <div class="grid">
+        {gerenderd.map(({ p, Content }, i) => (
+          <article class="card" data-reveal style={`--d:${(i % 3) * 0.1}s`}>
+            {p.data.youtube ? <YouTube url={p.data.youtube} titel={p.data.titel} /> : p.data.afbeelding && <img src={p.data.afbeelding} alt="" loading="lazy" />}
+            <h3>{p.data.titel}</h3>
+            <p class="meta">{p.data.artiest}{p.data.jaar && ` · ${p.data.jaar}`}{p.data.rol.length > 0 && ` · ${p.data.rol.join(', ')}`}</p>
+            <Content />
+            {p.data.spotify && <p><a href={p.data.spotify} rel="noopener">Beluister op Spotify →</a></p>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta">
+    <div class="container">
+      <h2 data-reveal>Jouw stem. Onze <em>muziek</em>.</h2>
+      <div class="btns" data-reveal style="--d:.15s"><a class="btn" href="/contact">Start je project <span class="arrow">→</span></a></div>
+    </div>
+  </section>
+</Base>

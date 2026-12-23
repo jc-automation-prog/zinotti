@@ -1,0 +1,176 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import YouTube from '../components/YouTube.astro';
+import { youtubeId } from '../lib/youtube';
+import site from '../data/site.json';
+
+const projecten = (await getCollection('projecten'))
+  .filter((p) => p.data.uitgelicht && youtubeId(p.data.youtube || '') !== youtubeId(site.showreel || ''))
+  .sort((a, b) => a.data.volgorde - b.data.volgorde)
+  .slice(0, 3);
+const videos = (await getCollection('videos'))
+  .filter((v) => youtubeId(v.data.youtube) !== youtubeId(site.showreel || ''))
+  .sort((a, b) => b.data.datum.valueOf() - a.data.datum.valueOf())
+  .slice(0, 3);
+const bundel = (await getCollection('cursussen')).find((c) => c.data.bundel);
+
+const titelRegels = site.heroTitel.split('. ').map((r, i, a) => (i < a.length - 1 ? `${r}.` : r));
+const woorden = site.statement.split(' ');
+const marquee = [...site.kernwoorden, ...site.kernwoorden];
+---
+
+<Base>
+  <section class="hero">
+    <div class="hero-media" aria-hidden="true">
+      {site.heroVideo ? (
+        <video autoplay muted loop playsinline poster="/images/hero.jpg"><source src={site.heroVideo} type="video/mp4" /></video>
+      ) : (
+        <img src="/images/hero.jpg" alt="" fetchpriority="high" />
+      )}
+    </div>
+    <div class="container hero-content">
+      <span class="eyebrow fade" style="--d:.1s"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>{site.slogan}</span>
+      <h1>
+        {titelRegels.map((r, i) => (
+          <span class="line"><span style={`--i:${i}`}>{i === titelRegels.length - 1 ? <em>{r}</em> : r}</span></span>
+        ))}
+      </h1>
+      <p class="lead fade" style="--d:.7s">Composities, arrangementen en producties op maat, door pianist en producer Pat Zinotti.</p>
+      <div class="btns fade" style="--d:.9s">
+        <a class="btn" href="/contact">Start je project <span class="arrow">→</span></a>
+        <a class="btn ghost" href="#showreel">Bekijk de showreel</a>
+      </div>
+    </div>
+    <span class="scroll-hint" aria-hidden="true">Scroll</span>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">{marquee.map((w) => <span>{w}</span>)}</div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow" data-reveal>Over Zinotti</span>
+      <p class="statement">{woorden.map((w) => <span class="w">{w} </span>)}</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="split" style="align-items:end;margin-bottom:3rem">
+        <div>
+          <span class="eyebrow" data-reveal>Voor artiesten</span>
+          <h2 data-reveal style="--d:.1s">Van eerste idee tot <em>release</em>.</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:.2s">{site.intro}</p>
+      </div>
+      <div class="services">
+        {site.diensten.map((d, i) => (
+          <div class="service" data-reveal style={`--d:${i * 0.1}s`}>
+            <span class="nr">0{i + 1}</span>
+            <h3>{d.titel}</h3>
+            <p>{d.tekst}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="showreel" style="padding-top:0">
+    <div class="container">
+      <div class="showreel reel-scale">
+        {site.showreel ? (
+          <YouTube url={site.showreel} titel="Showreel Zinotti Productions" groot />
+        ) : (
+          <a class="showreel-fallback" href={site.socials.youtube} rel="noopener">
+            <img src="/images/duo.jpg" alt="" loading="lazy" style="object-position:60% 45%" />
+            <span class="label">
+              <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z" /></svg></span>
+              Bekijk Zinotti op YouTube
+            </span>
+          </a>
+        )}
+      </div>
+    </div>
+  </section>
+
+  {videos.length > 0 && (
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <span class="eyebrow" data-reveal>Video</span>
+        <h2 data-reveal>Nieuw op het <em>kanaal</em>.</h2>
+        <div class="grid">
+          {videos.map((v, i) => (
+            <div data-reveal style={`--d:${i * 0.1}s`}>
+              <YouTube url={v.data.youtube} titel={v.data.titel} />
+              <p style="margin-top:1rem">{v.data.titel}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {projecten.length > 0 && (
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <span class="eyebrow" data-reveal>Producties</span>
+        <h2 data-reveal>Recent <em>werk</em>.</h2>
+        <div class="grid">
+          {projecten.map((p, i) => (
+            <article class="card" data-reveal style={`--d:${i * 0.1}s`}>
+              {p.data.youtube && <YouTube url={p.data.youtube} titel={p.data.titel} />}
+              <h3>{p.data.titel}</h3>
+              <p class="meta">{p.data.artiest}{p.data.jaar && ` · ${p.data.jaar}`}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <span class="eyebrow" data-reveal>Werkwijze</span>
+      <h2 data-reveal style="margin-bottom:3rem">Zo werken we <em>samen</em>.</h2>
+      <div class="process">
+        {site.proces.map((s, i) => (
+          <div class="step" data-reveal style={`--d:${i * 0.12}s`}>
+            <h3>{s.titel}</h3>
+            <p>{s.tekst}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {bundel && (
+    <section class="section course-band">
+      <div class="container split">
+        <div data-reveal="left">
+          <span class="eyebrow">Cursus begeleidingspraktijk</span>
+          <h2>Leer improviseren in <em>alle stijlen</em>.</h2>
+          <p class="lead">Voor leerkrachten en leerlingen in het DKO: becijferde akkoorden, groove en improvisatie, met meespeel-audiotracks bij elke les.</p>
+        </div>
+        <div class="card featured" data-reveal style="--d:.15s">
+          <span class="badge">Bundel</span>
+          <h3>Alle 4 de cursussen</h3>
+          <p class="meta">BP 1 + 2 + 2 bis + 3, met audiobestanden</p>
+          <p class="price">€{bundel.data.prijs}{bundel.data.oudePrijs && <s>€{bundel.data.oudePrijs}</s>}</p>
+          <a class="btn" href="/cursus">Bekijk de cursussen <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section cta">
+    <div class="container">
+      <span class="eyebrow" data-reveal>Klaar voor je volgende nummer?</span>
+      <h2 data-reveal style="--d:.1s">Laten we iets <em>moois</em> maken.</h2>
+      <div class="btns" data-reveal style="--d:.2s">
+        <a class="btn" href="/contact">Start je project <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+</Base>

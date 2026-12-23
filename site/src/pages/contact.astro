@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import site from '../data/site.json';
+
+const c = site.contact;
+const tel = c.telefoon.replace(/\s/g, '');
+const onderwerp = encodeURIComponent('Nieuw project voor Zinotti Productions');
+const tekst = encodeURIComponent('Naam artiest:\nType project (compositie / arrangement / productie):\nGenre:\nDeadline:\nLinks naar eerder werk:\n');
+---
+
+<Base titel="Contact" beschrijving="Neem contact op met Zinotti Productions voor compositie, productie of booking.">
+  <PageHero eyebrow="Contact" titel="Laten we <em>praten</em>." lead="Vertel kort wie je bent, wat voor nummer je zoekt en tegen wanneer. We nemen snel contact op.">
+    <div class="btns" data-reveal style="--d:.3s">
+      <a class="btn" href={`mailto:${c.management}?subject=${onderwerp}&body=${tekst}`}>Mail je projectaanvraag <span class="arrow">→</span></a>
+    </div>
+  </PageHero>
+
+  <section class="section" style="padding-top:2rem">
+    <div class="container split">
+      <dl class="contact-list">
+        <div data-reveal><dt>Management</dt><dd><a href={`mailto:${c.management}`}>{c.management}</a></dd></div>
+        <div data-reveal style="--d:.1s"><dt>Booking</dt><dd><a href={`mailto:${c.booking}`}>{c.booking}</a></dd></div>
+        <div data-reveal style="--d:.2s"><dt>Telefoon</dt><dd><a href={`tel:${tel}`}>{c.telefoon}</a></dd></div>
+        <div data-reveal style="--d:.3s"><dt>Adres</dt><dd>{c.adres}</dd></div>
+      </dl>
+      <div class="frame" data-reveal="zoom"><img src="/images/zinotti.jpg" alt="Pat Zinotti" loading="lazy" /></div>
+    </div>
+  </section>
+</Base>

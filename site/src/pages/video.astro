@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import YouTube from '../components/YouTube.astro';
+import site from '../data/site.json';
+
+const videos = (await getCollection('videos')).sort((a, b) => b.data.datum.valueOf() - a.data.datum.valueOf());
+const [uitgelicht, ...rest] = videos;
+---
+
+<Base titel="Video" beschrijving="Composities, producties en live video's van Zinotti.">
+  <PageHero eyebrow="Video" titel="Zien is <em>horen</em>." lead="Nieuwe composities, studiosessies en live momenten." />
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      {uitgelicht ? (
+        <div class="showreel reel-scale" style="margin-bottom:4rem">
+          <YouTube url={uitgelicht.data.youtube} titel={uitgelicht.data.titel} groot />
+        </div>
+      ) : site.showreel ? (
+        <div class="showreel reel-scale"><YouTube url={site.showreel} titel="Showreel" /></div>
+      ) : (
+        <div class="showreel reel-scale">
+          <a class="showreel-fallback" href={site.socials.youtube} rel="noopener">
+            <img src="/images/hero.jpg" alt="" />
+            <span class="label">
+              <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z" /></svg></span>
+              Naar het YouTube-kanaal
+            </span>
+          </a>
+        </div>
+      )}
+
+      {rest.length > 0 && (
+        <div class="grid">
+          {rest.map((v, i) => (
+            <div data-reveal style={`--d:${(i % 3) * 0.1}s`}>
+              <YouTube url={v.data.youtube} titel={v.data.titel} />
+              <p style="margin-top:1rem">{v.data.titel}</p>
+            </div>
+          ))}
+        </div>
+      )}
+      <p style="margin-top:3rem" data-reveal><a class="btn ghost" href={site.socials.youtube} rel="noopener">Abonneer op YouTube <span class="arrow">→</span></a></p>
+    </div>
+  </section>
+</Base>

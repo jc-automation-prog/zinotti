@@ -1,0 +1,114 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/playfair-display';
+import '../styles/global.css';
+import site from '../data/site.json';
+
+interface Props {
+  titel?: string;
+  beschrijving?: string;
+}
+
+const { titel, beschrijving = site.intro } = Astro.props;
+const paginaTitel = titel ? `${titel} | ${site.naam}` : `${site.naam} – ${site.slogan}`;
+const pad = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const menu = [
+  { href: '/producties', label: 'Voor artiesten' },
+  { href: '/video', label: 'Video' },
+  { href: '/cursus', label: 'Cursus BP' },
+  { href: '/bio', label: 'Bio' },
+  { href: '/italian-duo', label: 'Italian Duo' },
+];
+---
+
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{paginaTitel}</title>
+    <meta name="description" content={beschrijving} />
+    <meta name="theme-color" content="#08080a" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={paginaTitel} />
+    <meta property="og:description" content={beschrijving} />
+    <meta property="og:image" content={new URL('/images/hero.jpg', Astro.site)} />
+  </head>
+  <body>
+    <div class="progress" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="container">
+        <a class="logo" href="/">ZINOTTI<small>PRODUCTIONS</small></a>
+        <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
+        <nav class="nav">
+          {menu.map((m) => (
+            <a href={m.href} aria-current={pad === m.href ? 'page' : undefined}>{m.label}</a>
+          ))}
+          <a class="btn" href="/contact">Start je project</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div>
+          <p class="big">Let's make<br /><em>music.</em></p>
+          <p><a href={`mailto:${site.contact.management}`}>{site.contact.management}</a> · {site.contact.telefoon}</p>
+        </div>
+        <div>
+          <div class="socials">
+            <a href={site.socials.youtube} rel="noopener">YouTube</a>
+            <a href={site.socials.instagram} rel="noopener">Instagram</a>
+            <a href={site.socials.facebook} rel="noopener">Facebook</a>
+          </div>
+          <p style="margin-top:1rem">© {new Date().getFullYear()} {site.naam} · <a href="/privacy">Privacy</a></p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const header = document.querySelector('.site-header')!;
+      const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle')!;
+      toggle.addEventListener('click', () => {
+        const open = document.body.classList.toggle('menu-open');
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+
+      // Light up statement words progressively while scrolling through it.
+      const statement = document.querySelector<HTMLElement>('.statement');
+      if (statement && !reduce) {
+        const words = [...statement.querySelectorAll('.w')];
+        const light = () => {
+          const r = statement.getBoundingClientRect();
+          const p = Math.min(Math.max((innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.4), 0), 1);
+          const n = Math.round(p * words.length);
+          words.forEach((w, i) => w.classList.toggle('on', i < n));
+        };
+        light();
+        window.addEventListener('scroll', light, { passive: true });
+      }
+    </script>
+  </body>
+</html>

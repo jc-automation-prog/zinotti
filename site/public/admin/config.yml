@@ -1,0 +1,119 @@
+# Sveltia CMS (Decap-compatibel). Wijzigingen worden als commit in GitHub opgeslagen.
+backend:
+  name: github
+  repo: jc-automation-prog/zinotti
+  branch: main
+  # base_url: https://<oauth-worker>.workers.dev  # TODO: OAuth-worker voor login van de eigenaar
+
+locale: nl
+media_folder: site/public/images
+public_folder: /images
+
+collections:
+  - name: projecten
+    label: Producties voor artiesten
+    label_singular: Productie
+    folder: site/src/content/projecten
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { name: titel, label: Titel nummer, widget: string }
+      - { name: artiest, label: Artiest, widget: string }
+      - { name: rol, label: Rol (bv. compositie, arrangement, productie), widget: list, required: false }
+      - { name: jaar, label: Jaar, widget: number, required: false }
+      - { name: youtube, label: YouTube-link, widget: string, required: false }
+      - { name: spotify, label: Spotify-link, widget: string, required: false }
+      - { name: afbeelding, label: Afbeelding (als er geen video is), widget: image, required: false }
+      - { name: uitgelicht, label: Tonen op homepagina, widget: boolean, default: false }
+      - { name: volgorde, label: Volgorde (laag = eerst), widget: number, default: 100 }
+      - { name: body, label: Korte beschrijving, widget: markdown, required: false }
+
+  - name: videos
+    label: Video's
+    label_singular: Video
+    folder: site/src/content/videos
+    create: true
+    slug: "{{year}}-{{month}}-{{slug}}"
+    fields:
+      - { name: titel, label: Titel, widget: string }
+      - { name: youtube, label: YouTube-link, widget: string }
+      - name: categorie
+        label: Categorie
+        widget: select
+        options: [compositie, productie, live, cursus, andere]
+        default: andere
+      - { name: datum, label: Datum, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
+
+  - name: cursussen
+    label: Cursussen BP
+    label_singular: Cursus
+    folder: site/src/content/cursussen
+    create: true
+    fields:
+      - { name: titel, label: Titel, widget: string }
+      - { name: code, label: Productcode, widget: string }
+      - { name: prijs, label: Prijs (EUR), widget: number, value_type: float }
+      - { name: oudePrijs, label: Oude prijs (doorstreept), widget: number, required: false }
+      - { name: niveau, label: Niveau, widget: string, required: false }
+      - { name: bundel, label: Is bundel, widget: boolean, default: false }
+      - { name: koopUrl, label: Link naar betaling, widget: string }
+      - { name: trailer, label: YouTube-trailer, widget: string, required: false }
+      - { name: volgorde, label: Volgorde, widget: number, default: 100 }
+      - { name: body, label: Beschrijving, widget: markdown }
+
+  - name: paginas
+    label: Pagina's
+    files:
+      - name: bio
+        label: Bio
+        file: site/src/content/paginas/bio.md
+        fields: &pagina
+          - { name: titel, label: Titel, widget: string }
+          - { name: afbeelding, label: Foto, widget: image, required: false }
+          - { name: body, label: Tekst, widget: markdown }
+      - { name: italian-duo, label: Italian Duo, file: site/src/content/paginas/italian-duo.md, fields: *pagina }
+      - { name: privacy, label: Privacy, file: site/src/content/paginas/privacy.md, fields: *pagina }
+
+  - name: instellingen
+    label: Algemeen & contact
+    files:
+      - name: site
+        label: Algemene info
+        file: site/src/data/site.json
+        format: json
+        fields:
+          - { name: naam, label: Naam, widget: string }
+          - { name: slogan, label: Slogan, widget: string }
+          - { name: heroTitel, label: "Grote titel homepagina (zinnen scheiden met '. ')", widget: string }
+          - { name: heroVideo, label: "Achtergrondvideo homepagina (mp4, kort en stil, max. ~8 MB)", widget: file, required: false }
+          - { name: showreel, label: Showreel (YouTube-link), widget: string, required: false }
+          - { name: statement, label: Statement (scrollende tekst), widget: text }
+          - { name: kernwoorden, label: Lopende band met kernwoorden, widget: list }
+          - { name: intro, label: Introtekst, widget: text }
+          - name: diensten
+            label: Diensten voor artiesten
+            widget: list
+            fields:
+              - { name: titel, label: Titel, widget: string }
+              - { name: tekst, label: Tekst, widget: text }
+          - name: proces
+            label: Werkwijze (stappen)
+            widget: list
+            fields:
+              - { name: titel, label: Titel, widget: string }
+              - { name: tekst, label: Tekst, widget: text }
+          - name: contact
+            label: Contact
+            widget: object
+            fields:
+              - { name: management, label: E-mail management, widget: string }
+              - { name: booking, label: E-mail booking, widget: string }
+              - { name: telefoon, label: Telefoon, widget: string }
+              - { name: adres, label: Adres, widget: string }
+          - name: socials
+            label: Sociale media
+            widget: object
+            fields:
+              - { name: youtube, label: YouTube, widget: string }
+              - { name: instagram, label: Instagram, widget: string }
+              - { name: facebook, label: Facebook, widget: string }

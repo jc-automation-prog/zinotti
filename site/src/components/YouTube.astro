@@ -1,0 +1,31 @@
+---
+import { youtubeId } from '../lib/youtube';
+
+interface Props {
+  url: string;
+  titel: string;
+  groot?: boolean;
+}
+
+const { url, titel, groot = false } = Astro.props;
+const id = youtubeId(url);
+---
+
+<button class="yt" type="button" data-id={id} aria-label={`Speel video: ${titel}`}>
+  <img src={`https://i.ytimg.com/vi/${id}/${groot ? 'maxresdefault' : 'hqdefault'}.jpg`} alt="" loading="lazy" />
+  <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z" /></svg></span>
+</button>
+
+<script>
+  // Load the iframe only on click so YouTube sets no cookies before consent.
+  document.querySelectorAll<HTMLButtonElement>('.yt').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.id}?autoplay=1`;
+      iframe.title = btn.getAttribute('aria-label') ?? 'YouTube-video';
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
+      iframe.allowFullscreen = true;
+      btn.replaceWith(iframe);
+    }, { once: true });
+  });
+</script>

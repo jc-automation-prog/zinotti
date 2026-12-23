@@ -1,0 +1,33 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+export function getStaticPaths() {
+  return [
+    { params: { pagina: 'bio' }, props: { eyebrow: 'Bio' } },
+    { params: { pagina: 'italian-duo' }, props: { eyebrow: 'Italian Duo' } },
+    { params: { pagina: 'privacy' }, props: { eyebrow: 'Privacy' } },
+  ];
+}
+
+const entry = await getEntry('paginas', Astro.params.pagina!);
+if (!entry) throw new Error(`Pagina ontbreekt: ${Astro.params.pagina}`);
+const { Content } = await render(entry);
+const { eyebrow } = Astro.props;
+---
+
+<Base titel={entry.data.titel}>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow" data-reveal>{eyebrow}</span>
+      <h1 data-reveal style="--d:.1s">{entry.data.titel}</h1>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class:list={['container', { split: entry.data.afbeelding }]} style="align-items:start">
+      {entry.data.afbeelding && <div class="frame" data-reveal="zoom"><img src={entry.data.afbeelding} alt={entry.data.titel} /></div>}
+      <div class="prose lead" data-reveal style="--d:.15s"><Content /></div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,33 @@
+{
+  "naam": "Zinotti Productions",
+  "slogan": "Composer · Producer · Pianist",
+  "heroTitel": "Jouw verhaal. Ons geluid.",
+  "heroVideo": "",
+  "showreel": "https://www.youtube.com/watch?v=_ajP09_Gh3o",
+  "statement": "Meer dan vijftig jaar aan de piano. Jarenlang op het podium met bekende Vlaamse artiesten. Vandaag schrijft en produceert Zinotti nummers die blijven hangen, voor artiesten die het verschil willen maken.",
+  "kernwoorden": ["Compositie", "Arrangement", "Productie", "Piano", "Jazz", "Lounge", "Funk", "Pop", "Live"],
+  "intro": "Wij brengen jouw muzikale visie tot leven met hedendaagse en moderne arrangementen, voor zangers en instrumentalisten. Of je nu een opkomend talent bent of een gevestigde artiest: van compositie en arrangement tot distributie, registratie en fysieke productie staan we aan je zijde in elke stap.",
+  "diensten": [
+    { "titel": "Compositie", "tekst": "Een nieuw nummer op maat van jouw stem, stijl en verhaal." },
+    { "titel": "Arrangement", "tekst": "Hedendaagse arrangementen voor zangers, bands en instrumentalisten." },
+    { "titel": "Productie", "tekst": "Van demo tot afgewerkte master, met ervaren muzikanten." },
+    { "titel": "Distributie & registratie", "tekst": "Je nummer correct geregistreerd en op alle platformen." }
+  ],
+  "proces": [
+    { "titel": "Kennismaking", "tekst": "We luisteren naar jouw verhaal, stem en ambitie." },
+    { "titel": "Schrijven", "tekst": "Melodie, akkoorden en tekst krijgen vorm in een eerste demo." },
+    { "titel": "Opnemen", "tekst": "Met ervaren muzikanten in de studio, tot elk detail klopt." },
+    { "titel": "Release", "tekst": "Mix, master, registratie en distributie naar alle platformen." }
+  ],
+  "contact": {
+    "management": "zinottiproductions@gmail.com",
+    "booking": "patzinotti@hotmail.com",
+    "telefoon": "+32 475 76 53 65",
+    "adres": "Hundelgemsesteenweg 304/4, 9820 Merelbeke"
+  },
+  "socials": {
+    "youtube": "https://www.youtube.com/@zinotti",
+    "instagram": "https://www.instagram.com/patzinotti/",
+    "facebook": "https://www.facebook.com/PianistZinotti/"
+  }
+}

@@ -1,0 +1,53 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import YouTube from '../components/YouTube.astro';
+import site from '../data/site.json';
+
+const cursussen = (await getCollection('cursussen')).sort((a, b) => a.data.volgorde - b.data.volgorde);
+const gerenderd = await Promise.all(cursussen.map(async (c) => ({ c, Content: (await render(c)).Content })));
+const trailer = cursussen.find((c) => c.data.trailer)?.data.trailer;
+---
+
+<Base titel="Cursus Begeleidingspraktijk" beschrijving="Cursussen begeleidingspraktijk (BP) voor het DKO: becijferde akkoorden en improviseren in alle stijlen, met meespeel-audiotracks.">
+  <PageHero
+    eyebrow="Cursus begeleidingspraktijk"
+    titel="Van notenlezer naar <em>creatieve</em> pianist."
+    lead="Voor leerkrachten in het DKO die begeleidingspraktijk of jazz/lichte muziek geven. Leerlingen leren snel becijferde akkoorden spelen en improviseren in alle stijlen, met meespeel-audiotracks bij elke les."
+  />
+
+  {trailer && (
+    <section class="section" style="padding-top:0">
+      <div class="container"><div class="showreel reel-scale"><YouTube url={trailer} titel="Trailer cursus BP" /></div></div>
+    </section>
+  )}
+
+  <section class="section" style="padding-top:0">
+    <div class="container grid">
+      {gerenderd.map(({ c, Content }, i) => (
+        <article class:list={['card', { featured: c.data.bundel }]} data-reveal style={`--d:${(i % 3) * 0.1}s`}>
+          {c.data.bundel && <span class="badge">Voordeligst</span>}
+          <h3>{c.data.titel}</h3>
+          {c.data.niveau && <p class="meta">{c.data.niveau}</p>}
+          <Content />
+          <p class="price">€{c.data.prijs}{c.data.oudePrijs && <s>€{c.data.oudePrijs}</s>}</p>
+          <a class:list={['btn', { ghost: !c.data.bundel }]} href={c.data.koopUrl}>Nu kopen <span class="arrow">→</span></a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section course-band">
+    <div class="container">
+      <span class="eyebrow" data-reveal>Hoe werkt het?</span>
+      <h2 data-reveal style="margin-bottom:3rem">In drie stappen <em>aan de slag</em>.</h2>
+      <div class="process">
+        <div class="step" data-reveal><h3>Kies</h3><p>Kies een cursus of de voordelige bundel met alle 4 de cursussen.</p></div>
+        <div class="step" data-reveal style="--d:.12s"><h3>Betaal</h3><p>Betaal veilig online, ook zonder PayPal-account.</p></div>
+        <div class="step" data-reveal style="--d:.24s"><h3>Download</h3><p>Je ontvangt per e-mail je persoonlijke downloadlink voor boek(en) en audio.</p></div>
+      </div>
+      <p class="muted" style="margin-top:3rem" data-reveal>Problemen met downloaden? Mail naar <a href={`mailto:${site.contact.management}`}>{site.contact.management}</a>.</p>
+    </div>
+  </section>
+</Base>
