@@ -24,11 +24,15 @@ const marquee = [...site.kernwoorden, ...site.kernwoorden];
   <section class="hero">
     <div class="hero-media" aria-hidden="true">
       {site.heroVideo ? (
-        <video autoplay muted loop playsinline poster="/images/hero.jpg"><source src={site.heroVideo} type="video/mp4" /></video>
+        <video id="hero-video" autoplay muted loop playsinline poster="/images/hero.jpg"><source src={site.heroVideo} type="video/mp4" /></video>
       ) : (
         <img src="/images/hero.jpg" alt="" fetchpriority="high" />
       )}
     </div>
+    <script>
+      const v = document.querySelector<HTMLVideoElement>('#hero-video');
+      if (v && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+    </script>
     <div class="container hero-content">
       <span class="eyebrow fade" style="--d:.1s"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>{site.slogan}</span>
       <h1>
