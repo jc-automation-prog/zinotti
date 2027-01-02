@@ -14,7 +14,7 @@ Bijgewerkt: 2026-12-23. Bron: publieke site https://www.zinotti.be/ (Wix).
 ## 2. Contact en kanalen (van de huidige site)
 
 - Management: zinottiproductions@gmail.com
-- Booking: patzinotti@hotmail.com
+- Booking: patzinotti@gmail.com
 - Tel: +32 475 76 53 65
 - Adres: Hundelgemsesteenweg 304/4, 9820 Merelbeke
 - YouTube @zinotti, Instagram patzinotti, Facebook PianistZinotti, Pinterest zinotti, Twitter pianistje
